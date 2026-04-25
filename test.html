@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Crear Orden PRO</h2>
+
+<button onclick="crearOrden()">Crear Orden</button>
+
+<script>
+async function crearOrden() {
+  const res = await fetch("http://localhost:3000/api/orden", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      usuarioId: 1,
+      productos: [
+        { productoId: 1, cantidad: 2 }
+      ],
+      idempotencyKey: "abc-123"
+    })
+  });
+
+  const data = await res.json();
+  console.log(data);
+  alert(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>
